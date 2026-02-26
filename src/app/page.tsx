@@ -117,13 +117,17 @@ export default function Home() {
               {projects.map((project) => (
                 <article key={project.slug} className="soft-glow overflow-hidden rounded-2xl border border-gray-200 bg-white">
                   <div className="h-48 w-full overflow-hidden border-b border-gray-200 bg-white p-3">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      width={500}
-                      height={320}
-                      className="h-full w-full rounded-xl object-cover"
-                    />
+                    {project.image ? (
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        width={500}
+                        height={320}
+                        className="h-full w-full rounded-xl object-cover"
+                      />
+                    ) : (
+                      <div className="h-full w-full rounded-xl bg-white" />
+                    )}
                   </div>
 
                   <div className="p-5">
@@ -131,14 +135,20 @@ export default function Home() {
                     <p className="mt-2 text-sm text-gray-600">{project.shortDescription}</p>
                     <p className="mt-3 text-xs uppercase tracking-[0.12em] text-gray-500">{project.category}</p>
 
-                    <a
-                      href={project.projectUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-5 inline-flex rounded-full border border-black px-4 py-2 text-sm font-medium text-black"
-                    >
-                      View Project
-                    </a>
+                    {project.projectUrl !== "#" ? (
+                      <a
+                        href={project.projectUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-5 inline-flex rounded-full border border-black px-4 py-2 text-sm font-medium text-black"
+                      >
+                        View Project
+                      </a>
+                    ) : (
+                      <span className="mt-5 inline-flex rounded-full border border-gray-300 px-4 py-2 text-sm font-medium text-gray-400">
+                        View Project
+                      </span>
+                    )}
                   </div>
                 </article>
               ))}
@@ -223,13 +233,13 @@ export default function Home() {
                 <p className="mt-2 text-sm text-gray-500">Find me on social platforms.</p>
 
                 <div className="mt-5 grid grid-cols-2 gap-3">
-                  <a href="#" aria-label="Facebook" className="inline-flex h-11 items-center justify-center rounded-xl border border-gray-200 text-black hover:bg-gray-50">
+                  <a href="https://www.facebook.com/ahmed.abdelaziz.460427/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="inline-flex h-11 items-center justify-center rounded-xl border border-gray-200 text-black hover:bg-gray-50">
                     <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M13.5 21v-8.1h2.7l.4-3.1h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.5c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.3v2.1H8v3.1h2.2V21h3.3z" />
                     </svg>
                   </a>
 
-                  <a href="#" aria-label="Instagram" className="inline-flex h-11 items-center justify-center rounded-xl border border-gray-200 text-black hover:bg-gray-50">
+                  <a href="https://www.instagram.com/vhmed.vbdelvziz/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="inline-flex h-11 items-center justify-center rounded-xl border border-gray-200 text-black hover:bg-gray-50">
                     <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" stroke="currentColor" strokeWidth="1.8" />
                       <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" />
@@ -237,13 +247,13 @@ export default function Home() {
                     </svg>
                   </a>
 
-                  <a href="#" aria-label="LinkedIn" className="inline-flex h-11 items-center justify-center rounded-xl border border-gray-200 text-black hover:bg-gray-50">
+                  <a href="https://www.linkedin.com/in/vhmedvbdelvzizz" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="inline-flex h-11 items-center justify-center rounded-xl border border-gray-200 text-black hover:bg-gray-50">
                     <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M6.9 8.7a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8ZM5.3 9.9h3.1V19H5.3V9.9Zm5 0h3v1.2h.1c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7V19h-3.1v-4.2c0-1 0-2.3-1.4-2.3-1.4 0-1.6 1.1-1.6 2.2V19h-3.1V9.9Z" />
                     </svg>
                   </a>
 
-                  <a href="#" aria-label="YouTube" className="inline-flex h-11 items-center justify-center rounded-xl border border-gray-200 text-black hover:bg-gray-50">
+                  <a href="https://www.youtube.com/@vhmedvbdelvziz" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="inline-flex h-11 items-center justify-center rounded-xl border border-gray-200 text-black hover:bg-gray-50">
                     <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <rect x="2.5" y="6.2" width="19" height="11.6" rx="3.5" stroke="currentColor" strokeWidth="1.8" />
                       <path d="M10 9.6L15.2 12L10 14.4V9.6Z" fill="currentColor" />
