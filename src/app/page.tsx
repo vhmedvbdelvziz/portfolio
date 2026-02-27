@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Image from "next/image";
 import { projects } from "@/data/projects";
+import ContactForm from "@/components/ContactForm";
 
 export default function Home() {
   return (
@@ -164,68 +165,7 @@ export default function Home() {
 
             <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
               <div className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
-                <form className="space-y-5">
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="name" className="mb-2 block text-sm font-medium text-black">
-                        Name
-                      </label>
-                      <input
-                        id="name"
-                        name="name"
-                        type="text"
-                        placeholder="Your name"
-                        className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-black outline-none focus:border-black"
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="email" className="mb-2 block text-sm font-medium text-black">
-                        Email
-                      </label>
-                      <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        placeholder="your@email.com"
-                        className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-black outline-none focus:border-black"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="subject" className="mb-2 block text-sm font-medium text-black">
-                      Subject
-                    </label>
-                    <input
-                      id="subject"
-                      name="subject"
-                      type="text"
-                      placeholder="Project inquiry"
-                      className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-black outline-none focus:border-black"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="message" className="mb-2 block text-sm font-medium text-black">
-                      Message
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      rows={6}
-                      placeholder="Tell me about your project..."
-                      className="w-full resize-none rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-black outline-none focus:border-black"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="inline-flex rounded-full border border-black bg-white px-6 py-2.5 text-sm font-medium text-black hover:bg-gray-50"
-                  >
-                    Send Message
-                  </button>
-                </form>
+                <ContactForm />
               </div>
 
               <aside className="rounded-2xl border border-gray-200 bg-white p-6">
